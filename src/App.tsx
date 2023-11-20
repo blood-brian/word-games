@@ -1,5 +1,7 @@
+import {filterWords} from './words/filterWords'
 
 function App() {
+  console.log(filterWords)
 
   return (
     <div>
