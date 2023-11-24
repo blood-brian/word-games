@@ -1,7 +1,9 @@
 from flask import jsonify
 
+from .service import synonyms
+
 
 def routes(app):
-    @app.route("/api/v1")
-    def hello_world():
-        return jsonify({"hello": "world"})
+    @app.route("/api/v1/synonyms/<word>")
+    def hello_world(word):
+        return jsonify(synonyms(word))
