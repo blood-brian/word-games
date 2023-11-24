@@ -1,7 +1,7 @@
-from flask import Flask, jsonify
+from flask import Flask
+
+from api.v1.routes import routes
 
 app = Flask(__name__)
 
-@app.route("/")
-def hello_world():
-    return jsonify({"hello": "world"})
+routes(app)
