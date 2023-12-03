@@ -15,3 +15,5 @@ export const getRandomLetter: (word: string) => string = word => {
     const uniqueLetters = getUniqueLetters(word)
     return uniqueLetters[Math.floor(Math.random() * uniqueLetters.length)]
 }
+
+export const randomizeWord: (word: string) => string = word => word.split('').sort(() => Math.random() - 0.5).join('')
