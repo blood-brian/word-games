@@ -1,4 +1,4 @@
-export const wordList = ['a',
+export const wordList = [
     'aaron',
     'abandoned',
     'aberdeen',
