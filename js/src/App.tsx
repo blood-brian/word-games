@@ -1,14 +1,10 @@
-import { getWords } from './words/filterWords'
+import { getStartingWord } from './words/filterWords'
 
 function App() {
-  const words = getWords(7)
-
+  const startingWord = getStartingWord()
   return (
     <div>
-      {words.length}
-      <ul>
-        {words.map(word => <li key={word}>{word}</li>)}
-      </ul>
+      {startingWord}
     </div>
   )
 }
