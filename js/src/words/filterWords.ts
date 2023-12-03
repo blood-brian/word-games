@@ -9,7 +9,9 @@ const getRandomWord: (list: string[]) => string = list => list[Math.floor(Math.r
 
 export const getStartingWord = () => getRandomWord(getWords(7))
 
+export const getUniqueLetters: (word: string) => string = word => Array.from(new Set(word)).join('')
+
 export const getRandomLetter: (word: string) => string = word => {
-    const uniqueLetters = Array.from(new Set(word))
+    const uniqueLetters = getUniqueLetters(word)
     return uniqueLetters[Math.floor(Math.random() * uniqueLetters.length)]
 }
