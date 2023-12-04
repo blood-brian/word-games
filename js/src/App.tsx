@@ -8,22 +8,28 @@ const LetterButton: React.FC<{ letter: string, isBold?: boolean, onClick: (lette
   </button>
 }
 
+const ClearButton: React.FC<{ onClick: () => void }> = ({ onClick }) => <button onClick={onClick}>
+  Clear
+</button>
+
 function App() {
   const startingWord = useMemo(() => getStartingWord(), [])
   console.log(startingWord)
   const startingLetters = useMemo(() => randomizeWord(getUniqueLetters(startingWord)), [])
   const boldLetter = useMemo(() => getRandomLetter(startingWord), [])
 
-  const [word, setWord] = useState('')
-  const addLetter = (letter: string) => setWord(word + letter)
+  const [guess, setGuess] = useState('')
+  const addLetter = (letter: string) => setGuess(guess + letter)
+  const clearGuess = () => setGuess('')
 
   return (
     <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', width: '100vw', height: '100vh' }}>
       <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-around', alignItems: 'center', height: '100px' }}>
-        <div>{word}</div>
+        <div>{guess}</div>
         <div style={{ display: 'flex', justifyContent: 'space-around', width: '300px' }}>
           {startingLetters.split('').map(letter => <LetterButton letter={letter.toUpperCase()} key={letter} isBold={boldLetter == letter} onClick={addLetter} />)}
         </div>
+        <ClearButton onClick={clearGuess} />
       </div>
     </div>
   )
